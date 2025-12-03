@@ -249,10 +249,10 @@ public class FallbackOrderAssistant {
             return new OrderAssistantResponse("track_order", false, msg, null);
         }
 
-        Order latestOrder = orders.get(0);
+        Order latestOrder = orders.getFirst();
         String msg = language.equalsIgnoreCase("kovai")
-            ? String.format("Unga latest order #%d status: %s! 🛵", latestOrder.getId(), latestOrder.getStatus())
-            : String.format("Your latest order #%d status: %s! 🛵", latestOrder.getId(), latestOrder.getStatus());
+            ? "Unga latest order #%d status: %s! 🛵".formatted(latestOrder.getId(), latestOrder.getStatus())
+            : "Your latest order #%d status: %s! 🛵".formatted(latestOrder.getId(), latestOrder.getStatus());
 
         Map<String, Object> data = new HashMap<>();
         data.put("orderId", latestOrder.getId());
@@ -274,8 +274,8 @@ public class FallbackOrderAssistant {
         }
 
         String msg = language.equalsIgnoreCase("kovai")
-            ? String.format("Thanks machi! Unga %d-star review ready! Submit pannalama?", rating)
-            : String.format("Thank you! Your %d-star review is ready! Submit?", rating);
+            ? "Thanks machi! Unga %d-star review ready! Submit pannalama?".formatted(rating)
+            : "Thank you! Your %d-star review is ready! Submit?".formatted(rating);
 
         Map<String, Object> data = new HashMap<>();
         data.put("rating", rating);
@@ -306,8 +306,8 @@ public class FallbackOrderAssistant {
         }
 
         String msg = language.equalsIgnoreCase("kovai")
-            ? String.format("Order #%d cancel pannalama? Confirm pannungo!", latestOrder.getId())
-            : String.format("Cancel order #%d? Please confirm!", latestOrder.getId());
+            ? "Order #%d cancel pannalama? Confirm pannungo!".formatted(latestOrder.getId())
+            : "Cancel order #%d? Please confirm!".formatted(latestOrder.getId());
 
         Map<String, Object> data = new HashMap<>();
         data.put("orderId", latestOrder.getId());

@@ -103,20 +103,19 @@ public class AiSummaryService {
                                    .map(item -> "ID " + item.getId() + ": " + item.getName())
                                    .collect(Collectors.joining(", "));
 
-        String prompt = String.format(
+        String prompt = (
             "Read the following MENU ITEMS and customer COMMENTS." +
-            "MENU ITEMS (with ID): [%s]. " +
-            "COMMENTS: [%s]. ".replace("\"", "'") +
-            "Your task is to analyze which menu items are mentioned positively or negatively in the comments. " +
-            "Respond *only* with a JSON object. " +
-            "The JSON key must be the item ID as a string, and the value must be a short tag (2 words max) like 'Must Try!', 'Very Spicy', 'Delicious', 'Avoid', or 'Popular'. " +
-            "Only include items that are clearly mentioned. Example response: {\"101\": \"Must Try!\", \"105\": \"Too Spicy\"}",
+                "MENU ITEMS (with ID): [%s]. " +
+                "COMMENTS: [%s]. ".replace("\"", "'") +
+                "Your task is to analyze which menu items are mentioned positively or negatively in the comments. " +
+                "Respond *only* with a JSON object. " +
+                "The JSON key must be the item ID as a string, and the value must be a short tag (2 words max) like 'Must Try!', 'Very Spicy', 'Delicious', 'Avoid', or 'Popular'. " +
+                "Only include items that are clearly mentioned. Example response: {\"101\": \"Must Try!\", \"105\": \"Too Spicy\"}").formatted(
             menuList, allComments
         );
 
-        String requestBody = String.format(
-            "{\"contents\":[{\"parts\":[{\"text\": \"%s\"}]}], \"generationConfig\": {\"responseMimeType\": \"application/json\"}}",
-            prompt.replace("\"", "\\\"") 
+        String requestBody = "{\"contents\":[{\"parts\":[{\"text\": \"%s\"}]}], \"generationConfig\": {\"responseMimeType\": \"application/json\"}}".formatted(
+            prompt.replace("\"", "\\\"")
         );
 
         @SuppressWarnings("null")
@@ -132,8 +131,8 @@ public class AiSummaryService {
             .map(geminiResponse -> {
                 try {
                     // Andha DTO la irundhu, namma "text" part ah (ulla irukura JSON string) ah edukkurom
-                    String innerJsonString = geminiResponse.getCandidates().get(0)
-                                                           .getContent().getParts().get(0)
+                    String innerJsonString = geminiResponse.getCandidates().getFirst()
+                                                           .getContent().getParts().getFirst()
                                                            .getText();
                     
                     // Ippo, andha "ulla" irukura JSON string ah namma pazhaya function kitta anuppurom
@@ -175,8 +174,8 @@ public class AiSummaryService {
             if (response == null || response.getCandidates() == null || response.getCandidates().isEmpty()) {
                 throw new RuntimeException("Invalid Gemini response: null or empty");
             }
-            return response.getCandidates().get(0)
-                           .getContent().getParts().get(0)
+            return response.getCandidates().getFirst()
+                           .getContent().getParts().getFirst()
                            .getText()
                            .replace("\\n", " ")
                            .replace("\\\"", "\"");

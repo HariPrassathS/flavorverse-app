@@ -129,8 +129,7 @@ public class AiOrderController {
 
         String language = reviewRequest.getLanguage() != null ? reviewRequest.getLanguage() : "kovai";
         
-        String command = String.format(
-            "Review: %d stars. %s",
+        String command = "Review: %d stars. %s".formatted(
             reviewRequest.getRating(),
             reviewRequest.getComment()
         );

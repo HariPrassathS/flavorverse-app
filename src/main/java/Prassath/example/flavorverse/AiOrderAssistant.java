@@ -299,18 +299,18 @@ public class AiOrderAssistant {
         String contextualInstruction = buildContextualInstruction(instruction, restaurantId, userId);
 
         // Create Gemini request with JSON response mode
-        String requestBody = String.format(
+        String requestBody = (
             "{" +
-            "  \"contents\": [" +
-            "    {\"parts\":[{\"text\": \"%s\"}]}" +
-            "  ]," +
-            "  \"systemInstruction\": {" +
-            "    \"parts\": [{\"text\": \"%s\"}]" +
-            "  }," +
-            "  \"generationConfig\": {" +
-            "    \"responseMimeType\": \"application/json\"" +
-            "  }" +
-            "}",
+                "  \"contents\": [" +
+                "    {\"parts\":[{\"text\": \"%s\"}]}" +
+                "  ]," +
+                "  \"systemInstruction\": {" +
+                "    \"parts\": [{\"text\": \"%s\"}]" +
+                "  }," +
+                "  \"generationConfig\": {" +
+                "    \"responseMimeType\": \"application/json\"" +
+                "  }" +
+                "}").formatted(
             escapeJson(userCommand),
             escapeJson(contextualInstruction)
         );
@@ -324,8 +324,8 @@ public class AiOrderAssistant {
             .transformDeferred(RateLimiterOperator.of(rateLimiter))
             .flatMap(geminiResponse -> {
                 try {
-                    String jsonResponse = geminiResponse.getCandidates().get(0)
-                        .getContent().getParts().get(0)
+                    String jsonResponse = geminiResponse.getCandidates().getFirst()
+                        .getContent().getParts().getFirst()
                         .getText();
                     
                     // Parse AI response
@@ -395,9 +395,8 @@ public class AiOrderAssistant {
                     
                     for (MenuItem item : menuItems) {
                         String availability = item.isAvailable() ? "✅ Available" : "❌ Out of Stock";
-                        context.append(String.format(
-                            "- ID: %d | Name: %s | Price: ₹%.2f | Prep Time: %d mins | Status: %s | Description: %s\n",
-                            item.getId(), item.getName(), item.getPrice(), 
+                        context.append("- ID: %d | Name: %s | Price: ₹%.2f | Prep Time: %d mins | Status: %s | Description: %s\n".formatted(
+                            item.getId(), item.getName(), item.getPrice(),
                             item.getPreparationTimeMinutes(), availability, item.getDescription()
                         ));
                     }
@@ -425,7 +424,7 @@ public class AiOrderAssistant {
                     if (!recentOrders.isEmpty()) {
                         context.append("Recent Orders:\n");
                         for (Order order : recentOrders) {
-                            context.append(String.format("- Order ID: %d, Status: %s, Total: ₹%.2f, Date: %s\n",
+                            context.append("- Order ID: %d, Status: %s, Total: ₹%.2f, Date: %s\n".formatted(
                                 order.getId(), order.getStatus(), order.getTotalPrice(), order.getOrderDate()));
                         }
                     }
@@ -563,7 +562,7 @@ public class AiOrderAssistant {
             if (orderId == null) {
                 List<Order> recentOrders = orderRepository.findByUserIdOrderByOrderDateDesc(userId);
                 if (!recentOrders.isEmpty()) {
-                    orderId = recentOrders.get(0).getId();
+                    orderId = recentOrders.getFirst().getId();
                 }
             }
 
@@ -571,8 +570,8 @@ public class AiOrderAssistant {
                 Optional<Order> order = orderRepository.findById(orderId);
                 if (order.isPresent()) {
                     String statusMessage = language.equalsIgnoreCase("kovai")
-                        ? String.format("Machi, unga order #%d status: %s! 🛵", orderId, order.get().getStatus())
-                        : String.format("Your order #%d status: %s! 🛵", orderId, order.get().getStatus());
+                        ? "Machi, unga order #%d status: %s! 🛵".formatted(orderId, order.get().getStatus())
+                        : "Your order #%d status: %s! 🛵".formatted(orderId, order.get().getStatus());
 
                     return Mono.just(new OrderAssistantResponse(
                         "track_order",
@@ -610,7 +609,7 @@ public class AiOrderAssistant {
                     .filter(o -> "DELIVERED".equalsIgnoreCase(o.getStatus()))
                     .collect(Collectors.toList());
                 if (!completedOrders.isEmpty()) {
-                    orderId = completedOrders.get(0).getId();
+                    orderId = completedOrders.getFirst().getId();
                 }
             }
 
@@ -671,7 +670,7 @@ public class AiOrderAssistant {
                                  !"CANCELLED".equalsIgnoreCase(o.getStatus()))
                     .collect(Collectors.toList());
                 if (!activeOrders.isEmpty()) {
-                    orderId = activeOrders.get(0).getId();
+                    orderId = activeOrders.getFirst().getId();
                 }
             }
 

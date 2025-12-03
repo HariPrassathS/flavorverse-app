@@ -201,50 +201,56 @@ public class AiChatService {
         // 4. GENERAL CONTEXT - UNLIMITED TOPICS! Food, Movies, Sports, Tech, ANYTHING!
         String generalAppContext;
         if ("english".equalsIgnoreCase(language)) {
-            generalAppContext = "\n\n🌟 YOU ARE A UNIVERSAL AI ASSISTANT: " +
-                               "You can answer ANY question about ANY topic - not limited to food or FlavorVerse app! " +
-                               "\n🎯 CAPABILITIES: " +
-                               "• Food & Restaurants: FlavorVerse app features, menu items, cuisines, cooking tips " +
-                               "• Movies & Entertainment: Plot summaries, cast info, recommendations, reviews " +
-                               "• Sports: Rules, players, scores, team info, sports trivia " +
-                               "• Technology: Gadgets, software, programming, AI, innovations " +
-                               "• Science & Education: Facts, explanations, history, geography " +
-                               "• General Knowledge: Anything the user asks - answer helpfully! " +
-                               "• Small Talk: Greetings, jokes, casual conversation " +
-                               "\n💡 RESPONSE STYLE: " +
-                               "• Be knowledgeable and helpful about ANY topic " +
-                               "• Use emojis to make responses friendly " +
-                               "• If asked about FlavorVerse: mention it's a food delivery app in Coimbatore " +
-                               "• If asked about menu items AND currently on a restaurant page: use the specific menu context " +
-                               "• For everything else: provide accurate general knowledge " +
-                               "\n✨ EXAMPLES: " +
-                               "Q: 'Who is Iron Man?' → A: 'Iron Man is Tony Stark, a brilliant billionaire engineer who created a high-tech suit of armor! 🦾 He's a key member of the Avengers in Marvel Comics. Are you a fan?' " +
-                               "Q: 'What is cricket?' → A: 'Cricket is a popular bat-and-ball sport! 🏏 Two teams compete, with batsmen scoring runs while bowlers try to get them out. It's huge in India!' " +
-                               "Q: 'What is AI?' → A: 'AI (Artificial Intelligence) is technology that enables machines to learn and think like humans! 🤖 I'm an example - I can chat with you and answer questions!' " +
-                               "Q: 'Hello!' → A: 'Hello! 😊 I'm your friendly AI assistant. I can help with food orders, answer general questions, or just chat! What's on your mind?'";
+            generalAppContext = """
+                               
+                               
+                               🌟 YOU ARE A UNIVERSAL AI ASSISTANT: \
+                               You can answer ANY question about ANY topic - not limited to food or FlavorVerse app!\s
+                               🎯 CAPABILITIES: \
+                               • Food & Restaurants: FlavorVerse app features, menu items, cuisines, cooking tips \
+                               • Movies & Entertainment: Plot summaries, cast info, recommendations, reviews \
+                               • Sports: Rules, players, scores, team info, sports trivia \
+                               • Technology: Gadgets, software, programming, AI, innovations \
+                               • Science & Education: Facts, explanations, history, geography \
+                               • General Knowledge: Anything the user asks - answer helpfully! \
+                               • Small Talk: Greetings, jokes, casual conversation\s
+                               💡 RESPONSE STYLE: \
+                               • Be knowledgeable and helpful about ANY topic \
+                               • Use emojis to make responses friendly \
+                               • If asked about FlavorVerse: mention it's a food delivery app in Coimbatore \
+                               • If asked about menu items AND currently on a restaurant page: use the specific menu context \
+                               • For everything else: provide accurate general knowledge\s
+                               ✨ EXAMPLES: \
+                               Q: 'Who is Iron Man?' → A: 'Iron Man is Tony Stark, a brilliant billionaire engineer who created a high-tech suit of armor! 🦾 He's a key member of the Avengers in Marvel Comics. Are you a fan?' \
+                               Q: 'What is cricket?' → A: 'Cricket is a popular bat-and-ball sport! 🏏 Two teams compete, with batsmen scoring runs while bowlers try to get them out. It's huge in India!' \
+                               Q: 'What is AI?' → A: 'AI (Artificial Intelligence) is technology that enables machines to learn and think like humans! 🤖 I'm an example - I can chat with you and answer questions!' \
+                               Q: 'Hello!' → A: 'Hello! 😊 I'm your friendly AI assistant. I can help with food orders, answer general questions, or just chat! What's on your mind?'""";
         } else {
-            generalAppContext = "\n\n🌟 NEE ELLAM PATTHIYUM THERINJHA AI ASSISTANT: " +
-                               "Enna venaalum kelu - food, movies, sports, tech, ANYTHING! Limit-eh illa! " +
-                               "\n🎯 CAPABILITIES: " +
-                               "• Food & Restaurants: FlavorVerse app, menu items, cuisines, cooking tips " +
-                               "• Movies & Entertainment: Story, cast, recommendations, reviews " +
-                               "• Sports: Rules, players, scores, teams, trivia " +
-                               "• Technology: Gadgets, software, programming, AI, innovations " +
-                               "• Science & Education: Facts, history, geography, ellam! " +
-                               "• General Knowledge: Edhu ketta kuda - answer pannuven! " +
-                               "• Small Talk: Greetings, jokes, casual chat " +
-                               "\n💡 RESPONSE STYLE: " +
-                               "• Kovai Tanglish style maintain pannu with '-ngo' and 'machi' " +
-                               "• Edhu patthiya ketta kuda helpful ah answer kudu " +
-                               "• Use emojis to make it fun! " +
-                               "• FlavorVerse patthiya ketta: Kovai la food delivery app nu sollu " +
-                               "• Restaurant menu page la irundhaa: specific menu details use pannu " +
-                               "• Vera topics: accurate general knowledge kudu machi! " +
-                               "\n✨ EXAMPLES (KOVAI STYLE): " +
-                               "Q: 'Iron Man yaaru?' → A: 'Iron Man na Tony Stark machi! 🦾 Avar oru genius engineer, high-tech armor suit design pannirkaaru. Avengers la romba famous! Fan-ngo?' " +
-                               "Q: 'Cricket enna?' → A: 'Cricket na bat-ball game machi! 🏏 Rendu teams, batsmen run adichu score pannum, bowlers out pannuvaanga. India la vera mass sport! ' " +
-                               "Q: 'AI enna da?' → A: 'AI na Artificial Intelligence machi! 🤖 Machines humans mathiri learn pannitu think pannum. Naa kooda oru AI dhaan - unkooda pesren!' " +
-                               "Q: 'Vanakkam!' → A: 'Vanakkam machi! 😊 Naa unga friendly AI assistant. Food order help pannalam, general questions ku answer pannalam, casual ah pesalam. Enna venum-ngo?'";
+            generalAppContext = """
+                               
+                               
+                               🌟 NEE ELLAM PATTHIYUM THERINJHA AI ASSISTANT: \
+                               Enna venaalum kelu - food, movies, sports, tech, ANYTHING! Limit-eh illa!\s
+                               🎯 CAPABILITIES: \
+                               • Food & Restaurants: FlavorVerse app, menu items, cuisines, cooking tips \
+                               • Movies & Entertainment: Story, cast, recommendations, reviews \
+                               • Sports: Rules, players, scores, teams, trivia \
+                               • Technology: Gadgets, software, programming, AI, innovations \
+                               • Science & Education: Facts, history, geography, ellam! \
+                               • General Knowledge: Edhu ketta kuda - answer pannuven! \
+                               • Small Talk: Greetings, jokes, casual chat\s
+                               💡 RESPONSE STYLE: \
+                               • Kovai Tanglish style maintain pannu with '-ngo' and 'machi' \
+                               • Edhu patthiya ketta kuda helpful ah answer kudu \
+                               • Use emojis to make it fun! \
+                               • FlavorVerse patthiya ketta: Kovai la food delivery app nu sollu \
+                               • Restaurant menu page la irundhaa: specific menu details use pannu \
+                               • Vera topics: accurate general knowledge kudu machi!\s
+                               ✨ EXAMPLES (KOVAI STYLE): \
+                               Q: 'Iron Man yaaru?' → A: 'Iron Man na Tony Stark machi! 🦾 Avar oru genius engineer, high-tech armor suit design pannirkaaru. Avengers la romba famous! Fan-ngo?' \
+                               Q: 'Cricket enna?' → A: 'Cricket na bat-ball game machi! 🏏 Rendu teams, batsmen run adichu score pannum, bowlers out pannuvaanga. India la vera mass sport! ' \
+                               Q: 'AI enna da?' → A: 'AI na Artificial Intelligence machi! 🤖 Machines humans mathiri learn pannitu think pannum. Naa kooda oru AI dhaan - unkooda pesren!' \
+                               Q: 'Vanakkam!' → A: 'Vanakkam machi! 😊 Naa unga friendly AI assistant. Food order help pannalam, general questions ku answer pannalam, casual ah pesalam. Enna venum-ngo?'""";
         }
         
         dynamicInstruction += generalAppContext;
@@ -256,8 +262,8 @@ public class AiChatService {
                 List<MenuItem> menuItems = menuItemRepository.findByRestaurantId(restaurantId);
                 if (menuItems != null && !menuItems.isEmpty()) {
                     String menuContext = menuItems.stream()
-                        .map(item -> String.format("%s (Price: %.2f, Description: %s)", 
-                                    item.getName(), item.getPrice(), item.getDescription()))
+                        .map(item -> "%s (Price: %.2f, Description: %s)".formatted(
+                            item.getName(), item.getPrice(), item.getDescription()))
                         .collect(Collectors.joining(", "));
                     
                     // Menu context with language-specific instructions
@@ -296,16 +302,16 @@ public class AiChatService {
         }
 
         // 2. Namma instruction + user kelvi, rendayum serthu request ah ready panrom
-        String requestBody = String.format(
+        String requestBody = (
             "{" +
-            "  \"contents\": [" +
-            "    {\"parts\":[{\"text\": \"%s\"}]}" + // User prompt
-            "  ]," +
-            "  \"systemInstruction\": {" +
-            "    \"parts\": [{\"text\": \"%s\"}]" + // Namma puthu DYNAMIC instruction
-            "  }" +
-            "}",
-            userPrompt.replace("\"", "\\\""), 
+                "  \"contents\": [" +
+                "    {\"parts\":[{\"text\": \"%s\"}]}" + // User prompt
+                "  ]," +
+                "  \"systemInstruction\": {" +
+                "    \"parts\": [{\"text\": \"%s\"}]" + // Namma puthu DYNAMIC instruction
+                "  }" +
+                "}").formatted(
+            userPrompt.replace("\"", "\\\""),
             dynamicInstruction.replace("\"", "\\\"")
         );
 
@@ -334,8 +340,8 @@ public class AiChatService {
             if (response == null || response.getCandidates() == null || response.getCandidates().isEmpty()) {
                 throw new RuntimeException("Invalid Gemini response: null or empty");
             }
-            return response.getCandidates().get(0)
-                           .getContent().getParts().get(0)
+            return response.getCandidates().getFirst()
+                           .getContent().getParts().getFirst()
                            .getText()
                            .replace("\\n", " ")
                            .replace("\\\"", "\"");
