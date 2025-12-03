@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StarkBites</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link rel="stylesheet" href="GridScan.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+    </script>
+    <style>
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* GridScan Background */
+        #gridscan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            box-shadow: 0 20px 60px rgba(46, 204, 113, 0.2), 0 0 80px rgba(39, 174, 96, 0.4);
+            padding: 50px 40px;
+            animation: slideInUp 0.6s ease-out;
+            border-radius: 20px;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.5), 0 0 60px rgba(39, 174, 96, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-icon .material-icons {
+            font-size: 40px;
+            color: white;
+        }
+
+        .login-header h2 {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Floating label input */
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus {
+            background: white;
+            border-color: #2ecc71;
+            outline: none;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4), 0 0 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            color: #2ecc71;
+            background: white;
+            padding: 0 5px;
+            font-weight: 600;
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: #2ecc71;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.5), 0 0 40px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.6), 0 0 60px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .signup-link a {
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #e74c3c;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @media (max-width: 576px) {
+            .login-container { padding: 40px 25px; }
+            .login-header h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- GridScan Background -->
+    <div id="gridscan-bg" class="gridscan"></div>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon">
+                    <span class="material-icons">restaurant</span>
+                </div>
+                <h2>Welcome Back!</h2>
+                <p>Login to explore delicious food</p>
+            </div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required>
+                    <label for="username">Username</label>
+                    <span class="material-icons input-icon">person</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label for="password">Password</label>
+                    <span class="material-icons input-icon">lock</span>
+                </div>
+
+                <button type="submit" class="btn-login">Login to StarkBites</button>
+            </form>
+
+            <p id="message"></p>
+
+            <div class="signup-link">
+                Don't have an account? <a href="register.html">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GridScan } from './GridScan.js';
+        
+        // Initialize GridScan effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('gridscan-bg');
+            if (container) {
+                new GridScan(container, {
+                    sensitivity: 0.65,
+                    lineThickness: 1.2,
+                    linesColor: '#2ecc71',
+                    scanColor: '#2ecc71',
+                    scanOpacity: 0.5,
+                    gridScale: 0.12,
+                    lineStyle: 'solid',
+                    lineJitter: 0.15,
+                    scanDirection: 'pingpong',
+                    noiseIntensity: 0.015,
+                    scanGlow: 0.6,
+                    scanSoftness: 2.5,
+                    scanPhaseTaper: 0.85,
+                    scanDuration: 2.5,
+                    scanDelay: 1.5,
+                    snapBackDelay: 300
+                });
+            }
+        });
+    </script>
+
+    <script src="ClickSpark.js" defer></script>
+    <script src="login.js" defer></script>
+    <script src="app.js" defer></script>
+    
+    <script>
+        // If user is already logged in, redirect to home
+        document.addEventListener('DOMContentLoaded', function() {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            if (loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <!-- 🌙 Dark Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script src="theme.js"></script>
+</body>
+</html>

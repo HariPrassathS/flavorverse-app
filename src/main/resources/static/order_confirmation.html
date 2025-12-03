@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - StarkBites</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .confirmation-card { max-width: 600px; background: white; border-radius: 25px; padding: 60px 40px; text-align: center; box-shadow: 0 25px 65px rgba(0,0,0,0.3); animation: zoomIn 0.6s ease-out; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .success-icon { width: 120px; height: 120px; background: linear-gradient(135deg, #2ecc71, #27ae60); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; box-shadow: 0 15px 40px rgba(46,204,113,0.4); animation: bounce 1.5s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .success-icon .material-icons { font-size: 70px; color: white; }
+        .confirmation-card h2 { font-size: 2.2rem; color: #1a202c; margin-bottom: 15px; font-weight: 800; }
+        .confirmation-card p { color: #64748b; font-size: 1.1rem; margin-bottom: 15px; line-height: 1.6; }
+        .order-id { display: inline-block; background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #2ecc71; padding: 15px 30px; border-radius: 15px; font-size: 1.5rem; font-weight: 800; margin: 20px 0; border: 2px solid #2ecc71; }
+        .btn { display: inline-block; padding: 15px 35px; background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 1.1rem; margin-top: 20px; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(46,204,113,0.3); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(46,204,113,0.4); }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="confirmation-card">
+            <div class="success-icon">
+                <span class="material-icons">check_circle</span>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your order. Your food is being prepared with care.</p>
+            <div class="order-id">Order <strong id="order-id">#...</strong></div>
+            <p style="font-size: 0.95rem; color: #94a3b8;">We'll notify you once your order is on the way!</p>
+            <a href="/" class="btn">Back to Homepage</a>
+            <a href="my_orders.html" class="btn" style="background: white; color: #2ecc71; border: 2px solid #2ecc71; margin-left: 10px;">View My Orders</a>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get('orderId');
+            if(orderId) document.getElementById('order-id').textContent = '#' + orderId;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!-- 🎯 Floating Feature Hub - Expandable Button Component -->
+<div class="floating-feature-hub">
+    <button class="hub-button" onclick="toggleFeatureHub()" id="mainHubBtn">
+        <span class="hub-icon">✨</span>
+    </button>
+    
+    <div class="feature-buttons-container" id="featureButtons">
+        <button class="feature-btn chatbox-btn" onclick="openChatbox()" title="AI Chatbox">
+            <span class="feature-icon">💬</span>
+            <span class="feature-label">Chatbox</span>
+        </button>
+        
+        <button class="feature-btn order-btn" onclick="openOrderAssistant()" title="Order Assistant">
+            <span class="feature-icon">🍔</span>
+            <span class="feature-label">Order Assistant</span>
+        </button>
+        
+        <button class="feature-btn voice-btn" onclick="activateVoiceCommand()" title="Voice Command">
+            <span class="feature-icon">🎤</span>
+            <span class="feature-label">Voice Command</span>
+        </button>
+    </div>
+</div>
+
+<style>
+    /* Floating Feature Hub Styles */
+    .floating-feature-hub {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99999;
+    }
+
+    .hub-button {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        position: relative;
+        z-index: 10;
+    }
+
+    .hub-button:hover {
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    .hub-button.active {
+        transform: rotate(135deg);
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .hub-icon {
+        font-size: 2rem;
+        transition: transform 0.3s ease;
+    }
+
+    .feature-buttons-container {
+        position: absolute;
+        bottom: 85px;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(20px);
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .feature-buttons-container.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateY(0);
+    }
+
+    .feature-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        min-width: 200px;
+        animation: slideIn 0.5s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .feature-btn:nth-child(1) {
+        animation-delay: 0.1s;
+        transform: translateX(20px);
+    }
+
+    .feature-btn:nth-child(2) {
+        animation-delay: 0.2s;
+        transform: translateX(20px);
+    }
+
+    .feature-btn:nth-child(3) {
+        animation-delay: 0.3s;
+        transform: translateX(20px);
+    }
+
+    .chatbox-btn {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .chatbox-btn:hover {
+        transform: translateX(-5px) scale(1.05);
+        box-shadow: 0 8px 25px rgba(17, 153, 142, 0.4);
+    }
+
+    .order-btn {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+
+    .order-btn:hover {
+        transform: translateX(-5px) scale(1.05);
+        box-shadow: 0 8px 25px rgba(250, 112, 154, 0.4);
+    }
+
+    .voice-btn {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .voice-btn:hover {
+        transform: translateX(-5px) scale(1.05);
+        box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    }
+
+    .feature-icon {
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .feature-label {
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .floating-feature-hub {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .main-hub-button {
+            width: 60px;
+            height: 60px;
+        }
+
+        .hub-icon {
+            font-size: 1.7rem;
+        }
+
+        .feature-btn {
+            min-width: 160px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+        }
+
+        .feature-icon {
+            font-size: 1.3rem;
+        }
+    }
+
+    /* Dark mode support */
+    [data-theme="dark"] .feature-btn {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="dark"] .hub-button {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+</style>
+
+<script>
+    // Toggle Feature Hub
+    function toggleFeatureHub() {
+        const mainBtn = document.getElementById('mainHubBtn');
+        const featureButtons = document.getElementById('featureButtons');
+        
+        mainBtn.classList.toggle('active');
+        featureButtons.classList.toggle('active');
+    }
+
+    // Chatbox Function
+    function openChatbox() {
+        const chatbotContainer = document.getElementById('chatbot-container');
+        if (chatbotContainer) {
+            chatbotContainer.style.display = chatbotContainer.style.display === 'none' ? 'flex' : 'none';
+        }
+        toggleFeatureHub();
+    }
+
+    // Order Assistant Function
+    function openOrderAssistant() {
+        const orderAssistant = document.getElementById('order-assistant');
+        if (orderAssistant) {
+            orderAssistant.classList.toggle('hidden');
+        }
+        toggleFeatureHub();
+    }
+
+    // Voice Command Function
+    function activateVoiceCommand() {
+        if (typeof window.voiceController !== 'undefined') {
+            if (window.voiceController.isListening) {
+                window.voiceController.stopListening();
+            } else {
+                window.voiceController.startListening();
+            }
+        } else {
+            alert('Voice control is initializing. Please wait a moment and try again.');
+        }
+        toggleFeatureHub();
+    }
+
+    // Close hub when clicking outside
+    document.addEventListener('click', function(event) {
+        const hub = document.querySelector('.floating-feature-hub');
+        const mainBtn = document.getElementById('mainHubBtn');
+        const featureButtons = document.getElementById('featureButtons');
+        
+        if (hub && !hub.contains(event.target) && featureButtons && featureButtons.classList.contains('active')) {
+            mainBtn.classList.remove('active');
+            featureButtons.classList.remove('active');
+        }
+    });
+</script>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StarkBites</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: 100vh; }
+        .main-header { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000; }
+        .main-header .container { max-width: 1200px; margin: 0 auto; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #2ecc71, #27ae60); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+        .btn-secondary { padding: 10px 22px; background: #ef4444; color: white; border: none; text-decoration: none; border-radius: 10px; font-weight: 600; transition: all 0.3s ease; cursor: pointer; }
+        .btn-secondary:hover { background: #dc2626; transform: translateY(-2px); }
+        .hero-section { text-align: center; padding: 60px 30px 40px; }
+        .hero-section h1 { font-size: 2.5rem; font-weight: 800; color: #1a202c; margin-bottom: 10px; }
+        .hero-section p { font-size: 1.1rem; color: #64748b; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 40px auto; padding: 0 30px; }
+        .admin-card { background: white; border-radius: 20px; padding: 50px 30px; text-align: center; text-decoration: none; color: inherit; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(0,0,0,0.08); border: 2px solid transparent; }
+        .admin-card:hover { transform: translateY(-10px); border-color: #2ecc71; box-shadow: 0 15px 40px rgba(46,204,113,0.2); }
+        .admin-card .icon { font-size: 4rem; margin-bottom: 20px; }
+        .admin-card h3 { font-size: 1.5rem; color: #1a202c; margin-bottom: 10px; font-weight: 700; }
+        .admin-card p { color: #64748b; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="/admin_dashboard.html" class="logo">🛡️ StarkBites Admin</a>
+            <nav style="display: flex; gap: 15px; align-items: center;">
+                <a href="admin_profile.html" class="btn-secondary" style="background: #667eea; display: inline-flex; align-items: center; gap: 8px;">
+                    <span class="material-icons">person</span>
+                    My Profile
+                </a>
+                <a href="#" onclick="logout()" class="btn-secondary">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="hero-section">
+            <h1>⚙️ Admin Control Panel</h1>
+            <p>Manage restaurants, orders, and reviews efficiently.</p>
+        </section>
+        <section class="grid-container">
+            <a href="manage_restaurants.html" class="admin-card">
+                <div class="icon">🍽️</div>
+                <h3>Manage Restaurants</h3>
+                <p>Add, edit, or delete restaurants and menus.</p>
+            </a>
+            <a href="admin.html" class="admin-card">
+                <div class="icon">📋</div>
+                <h3>View All Orders</h3>
+                <p>See all customer orders and update status.</p>
+            </a>
+            <a href="admin_reviews.html" class="admin-card">
+                <div class="icon">⭐</div>
+                <h3>Manage Reviews</h3>
+                <p>View all customer reviews for restaurants.</p>
+            </a>
+        </section>
+    </main>
+    <script>
+        function logout() { sessionStorage.clear(); window.location.href = '/'; }
+    </script>
+    <!-- 🌙 Dark Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script src="ClickSpark.js" defer></script>
+    <script src="theme.js"></script>
+</body>
+</html>

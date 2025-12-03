@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - StarkBites</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link rel="stylesheet" href="GridScan.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+    </script>
+    <style>
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* GridScan Background */
+        #gridscan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            box-shadow: 0 20px 60px rgba(46, 204, 113, 0.2), 0 0 80px rgba(39, 174, 96, 0.4);
+            padding: 50px 45px;
+            border-radius: 20px;
+            animation: slideInDown 0.7s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4); }
+            50% { box-shadow: 0 5px 25px rgba(46, 204, 113, 0.7); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .admin-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.5);
+            animation: rotate3d 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .admin-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 20px;
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0.7;
+        }
+
+        @keyframes rotate3d {
+            0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+            50% { transform: rotateY(10deg) rotateX(-10deg); }
+        }
+
+        .admin-icon .material-icons {
+            font-size: 48px;
+            color: white;
+        }
+
+        .login-header h2 {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 16px 16px 55px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-weight: 500;
+        }
+
+        .input-group input:focus {
+            background: white;
+            border-color: #667eea;
+            outline: none;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.35);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 55px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -12px;
+            left: 18px;
+            font-size: 12px;
+            color: #2ecc71;
+            background: white;
+            padding: 2px 8px;
+            font-weight: 700;
+            border-radius: 6px;
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: #2ecc71;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .btn-admin {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(46, 204, 113, 0.45);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 45px rgba(46, 204, 113, 0.6);
+        }
+
+        .btn-admin::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-admin:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .security-note .material-icons {
+            vertical-align: middle;
+            margin-right: 8px;
+            color: #ffd700;
+            font-size: 20px;
+        }
+
+        .security-note p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            margin: 0;
+            display: inline;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #e74c3c;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s;
+            border-left: 4px solid #e74c3c;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+
+        @media (max-width: 576px) {
+            .login-container { padding: 40px 30px; }
+            .login-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- GridScan Background -->
+    <div id="gridscan-bg" class="gridscan"></div>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <span class="admin-badge">Admin Access</span>
+                <div class="admin-icon">
+                    <span class="material-icons">admin_panel_settings</span>
+                </div>
+                <h2>Admin Portal</h2>
+                <p>Secure access for administrators</p>
+            </div>
+
+            <form id="admin-login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required autocomplete="username">
+                    <label for="username">Admin Username</label>
+                    <span class="material-icons input-icon">badge</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required autocomplete="current-password">
+                    <label for="password">Admin Password</label>
+                    <span class="material-icons input-icon">vpn_key</span>
+                </div>
+
+                <button type="submit" class="btn-admin">Access Admin Dashboard</button>
+            </form>
+
+            <p id="message"></p>
+
+            <div class="security-note">
+                <span class="material-icons">security</span>
+                <p>This is a secure admin area. All activities are logged.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GridScan } from './GridScan.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('gridscan-bg');
+            if (container) {
+                new GridScan(container, {
+                    sensitivity: 0.65,
+                    lineThickness: 1.2,
+                    linesColor: '#2ecc71',
+                    scanColor: '#2ecc71',
+                    scanOpacity: 0.5,
+                    gridScale: 0.12,
+                    lineStyle: 'solid',
+                    lineJitter: 0.15,
+                    scanDirection: 'pingpong',
+                    noiseIntensity: 0.015,
+                    scanGlow: 0.6,
+                    scanSoftness: 2.5,
+                    scanPhaseTaper: 0.85,
+                    scanDuration: 2.5,
+                    scanDelay: 1.5,
+                    snapBackDelay: 300
+                });
+            }
+        });
+    </script>
+
+    <script src="ClickSpark.js" defer></script>
+    <script src="admin_login.js" defer></script>
+    <!-- 🌙 Dark Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script src="theme.js"></script>
+</body>
+</html>

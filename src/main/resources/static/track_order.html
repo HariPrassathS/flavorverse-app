@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - FlavorVerse</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px 0; }
+        .tracking-container { max-width: 800px; margin: 0 auto; }
+        
+        .tracking-header { background: white; padding: 25px; border-radius: 15px 15px 0 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .tracking-header h1 { margin: 0; color: #1a202c; font-size: 2em; display: flex; align-items: center; gap: 10px; }
+        .order-id { color: #667eea; font-weight: 700; }
+        
+        .drs-badge { 
+            display: inline-block; 
+            padding: 12px 20px; 
+            border-radius: 25px; 
+            font-weight: 700; 
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+        .drs-high { background: #d4edda; color: #155724; border-left: 5px solid #28a745; }
+        .drs-medium { background: #fff3cd; color: #856404; border-left: 5px solid #ffc107; }
+        .drs-low { background: #f8d7da; color: #721c24; border-left: 5px solid #dc3545; }
+        
+        .tracking-content { background: white; padding: 0 25px; }
+        
+        .agent-card { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            margin: 25px 0;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        .agent-card h3 { margin-top: 0; font-size: 1.3em; }
+        .agent-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .agent-info-item { background: rgba(255,255,255,0.1); padding: 12px; border-radius: 8px; }
+        .agent-info-label { font-size: 0.85em; opacity: 0.9; }
+        .agent-info-value { font-weight: 700; font-size: 1.1em; margin-top: 5px; }
+        
+        .map-container { background: #f5f5f5; border-radius: 12px; margin: 25px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        #map { width: 100%; height: 450px; }
+        
+        .eta-section { 
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+            color: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            text-align: center; 
+            margin: 25px 0;
+        }
+        .eta-label { font-size: 1em; opacity: 0.95; margin-bottom: 10px; }
+        .eta-display { font-size: 3em; font-weight: 800; font-family: 'Courier New', monospace; }
+        .eta-message { font-size: 0.95em; margin-top: 10px; opacity: 0.9; }
+        
+        .pricing-section { background: #f9fafb; padding: 25px; border-radius: 12px; margin: 25px 0; }
+        .pricing-section h3 { margin-top: 0; color: #1a202c; }
+        .pricing-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+        .pricing-item:last-child { border-bottom: none; }
+        .pricing-label { color: #666; font-size: 0.95em; }
+        .pricing-value { font-weight: 600; color: #1a202c; }
+        .pricing-total { display: flex; justify-content: space-between; padding: 15px 0; border-top: 2px solid #e5e7eb; margin-top: 10px; font-size: 1.2em; font-weight: 700; color: #667eea; }
+        .discount { color: #28a745; }
+        
+        .qr-section { background: white; padding: 25px; border-radius: 12px; text-align: center; margin: 25px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .qr-section h3 { margin-top: 0; color: #1a202c; }
+        #qr-code { max-width: 280px; border: 3px solid #667eea; border-radius: 8px; padding: 10px; background: white; }
+        
+        .status-timeline { margin: 25px 0; }
+        .timeline-item { 
+            display: flex; 
+            gap: 15px; 
+            padding: 15px; 
+            background: #f5f5f5; 
+            border-radius: 8px; 
+            margin-bottom: 12px;
+            border-left: 4px solid #ddd;
+        }
+        .timeline-item.active { background: #e8f4f8; border-left-color: #667eea; }
+        .timeline-icon { font-size: 1.8em; }
+        .timeline-content h4 { margin: 0; color: #1a202c; }
+        .timeline-content p { margin: 5px 0 0 0; color: #666; font-size: 0.9em; }
+        
+        .tracking-footer { background: white; padding: 25px; border-radius: 0 0 15px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        .contact-btn { background: #667eea; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer; margin: 5px; transition: all 0.3s; }
+        .contact-btn:hover { background: #764ba2; transform: translateY(-2px); }
+        
+        .loading { text-align: center; padding: 40px; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #667eea; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .error-message { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        
+        @media (max-width: 600px) {
+            .tracking-header h1 { font-size: 1.5em; }
+            .eta-display { font-size: 2.2em; }
+            .agent-info { grid-template-columns: 1fr; }
+            #map { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="tracking-container">
+        <!-- Header -->
+        <div class="tracking-header">
+            <h1><i class="fas fa-box"></i> Order <span class="order-id" id="order-id-display">#Loading...</span></h1>
+            <div id="drs-badge" class="drs-badge"></div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="tracking-content">
+            
+            <!-- Loading State -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading your order details...</p>
+            </div>
+            
+            <!-- Tracking Data -->
+            <div id="tracking-data" style="display: none;">
+                
+                <!-- Delivery Agent Card -->
+                <div class="agent-card">
+                    <h3><i class="fas fa-user-tie"></i> Your Delivery Partner</h3>
+                    <div class="agent-info">
+                        <div class="agent-info-item">
+                            <div class="agent-info-label">Name</div>
+                            <div class="agent-info-value" id="agent-name">---</div>
+                        </div>
+                        <div class="agent-info-item">
+                            <div class="agent-info-label">Rating</div>
+                            <div class="agent-info-value"><span id="agent-score">---</span>%</div>
+                        </div>
+                        <div class="agent-info-item">
+                            <div class="agent-info-label">Phone</div>
+                            <div class="agent-info-value" id="agent-phone">---</div>
+                        </div>
+                        <div class="agent-info-item">
+                            <div class="agent-info-label">Vehicle</div>
+                            <div class="agent-info-value" id="agent-vehicle">---</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+                
+                <!-- ETA Display -->
+                <div class="eta-section">
+                    <div class="eta-label">⏱️ Estimated Delivery Time</div>
+                    <div class="eta-display" id="eta-display">--:--</div>
+                    <div class="eta-message" id="eta-message">Updating...</div>
+                </div>
+                
+                <!-- Pricing Breakdown -->
+                <div class="pricing-section">
+                    <h3>💰 Pricing Breakdown</h3>
+                    <div class="pricing-item">
+                        <span class="pricing-label">Distance</span>
+                        <span class="pricing-value"><span id="distance">0</span> km</span>
+                    </div>
+                    <div class="pricing-item">
+                        <span class="pricing-label">Base Charge</span>
+                        <span class="pricing-value">₹<span id="base-charge">50</span></span>
+                    </div>
+                    <div class="pricing-item">
+                        <span class="pricing-label">Distance Charge</span>
+                        <span class="pricing-value">₹<span id="distance-charge">0</span></span>
+                    </div>
+                    <div class="pricing-item">
+                        <span class="pricing-label">Subtotal</span>
+                        <span class="pricing-value">₹<span id="subtotal">0</span></span>
+                    </div>
+                    <div class="pricing-item">
+                        <span class="pricing-label discount">Loyalty Discount</span>
+                        <span class="pricing-value discount">-₹<span id="discount">0</span></span>
+                    </div>
+                    <div class="pricing-total">
+                        <span>Final Charge</span>
+                        <span>₹<span id="final-charge">0</span></span>
+                    </div>
+                </div>
+                
+                <!-- Status Timeline -->
+                <div class="status-timeline">
+                    <h3>📍 Order Status</h3>
+                    <div class="timeline-item active">
+                        <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="timeline-content">
+                            <h4>Order Placed</h4>
+                            <p id="placed-time">---</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" id="preparing-item">
+                        <div class="timeline-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="timeline-content">
+                            <h4>Preparing</h4>
+                            <p>Restaurant is preparing your order</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" id="delivery-item">
+                        <div class="timeline-icon"><i class="fas fa-truck"></i></div>
+                        <div class="timeline-content">
+                            <h4>Out for Delivery</h4>
+                            <p id="delivery-time">---</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" id="delivered-item">
+                        <div class="timeline-icon"><i class="fas fa-home"></i></div>
+                        <div class="timeline-content">
+                            <h4>Delivered</h4>
+                            <p>Your order has been delivered</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- QR Code -->
+                <div class="qr-section">
+                    <h3>📲 Scan for Details</h3>
+                    <img id="qr-code" src="" alt="Order QR Code">
+                    <p style="color: #666; margin-top: 15px; font-size: 0.9em;">Scan this QR to verify order details</p>
+                </div>
+            </div>
+            
+            <!-- Error State -->
+            <div id="error-message" style="display: none;">
+                <div class="error-message">
+                    <strong>Unable to load tracking information</strong>
+                    <p id="error-text">Please try again later.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="tracking-footer">
+            <button class="contact-btn"><i class="fas fa-phone"></i> Contact Support</button>
+            <button class="contact-btn" onclick="window.location.href='/index.html'"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+    </div>
+    
+    <!-- Leaflet Map (Open Source Alternative) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="track_order.js"></script>
+    <!-- 🌙 Dark Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script src="theme.js"></script>
+</body>
+</html>

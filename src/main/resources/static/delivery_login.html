@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Portal - StarkBites</title>
+    <link rel="stylesheet" href="style_theme.css">
+    <link rel="stylesheet" href="GridScan.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+    </script>
+    <style>
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* GridScan Background */
+        #gridscan-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            box-shadow: 0 20px 60px rgba(46, 204, 113, 0.2), 0 0 80px rgba(39, 174, 96, 0.4);
+            padding: 50px 45px;
+            border-radius: 22px;
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .delivery-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 7px 18px;
+            border-radius: 22px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(46, 204, 113, 0.45);
+            animation: pulse-delivery 2.5s infinite;
+        }
+
+        @keyframes pulse-delivery {
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(46, 204, 113, 0.45); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(46, 204, 113, 0.65); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .delivery-icon-wrapper {
+            position: relative;
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 22px;
+        }
+
+        .delivery-icon {
+            width: 95px;
+            height: 95px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 45px rgba(46, 204, 113, 0.5);
+            animation: bike-bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bike-bounce {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-8px) translateX(3px); }
+            50% { transform: translateY(-4px) translateX(-3px); }
+            75% { transform: translateY(-10px) translateX(2px); }
+        }
+
+        .delivery-icon .material-icons {
+            font-size: 52px;
+            color: white;
+        }
+
+        /* Speed lines effect */
+        .speed-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            border-radius: 2px;
+            animation: speed 1.5s linear infinite;
+        }
+        .speed-line:nth-child(1) { width: 40px; top: 30%; left: -50px; animation-delay: 0s; }
+        .speed-line:nth-child(2) { width: 30px; top: 50%; left: -45px; animation-delay: 0.3s; }
+        .speed-line:nth-child(3) { width: 35px; top: 70%; left: -48px; animation-delay: 0.6s; }
+
+        @keyframes speed {
+            0% { transform: translateX(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(150px); opacity: 0; }
+        }
+
+        .login-header h2 {
+            color: white;
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 16px 16px 54px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid transparent;
+            border-radius: 13px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-weight: 500;
+        }
+
+        .input-group input:focus {
+            background: white;
+            border-color: #ff6b6b;
+            outline: none;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255, 107, 107, 0.35);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 54px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -11px;
+            left: 17px;
+            font-size: 12px;
+            color: #2ecc71;
+            background: white;
+            padding: 2px 8px;
+            font-weight: 700;
+            border-radius: 6px;
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: #2ecc71;
+            transform: translateY(-50%) scale(1.15);
+        }
+
+        .btn-delivery {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 13px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(46, 204, 113, 0.45);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-delivery:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 42px rgba(46, 204, 113, 0.6);
+        }
+
+        .btn-delivery::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-delivery:active::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .partner-info {
+            text-align: center;
+            margin-top: 28px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .partner-info .material-icons {
+            vertical-align: middle;
+            margin-right: 10px;
+            color: #ffd700;
+            font-size: 22px;
+        }
+
+        .partner-info p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+            margin: 0;
+            display: inline;
+            font-weight: 500;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #e74c3c;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s;
+            border-left: 4px solid #e74c3c;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+
+        @media (max-width: 576px) {
+            .login-container { padding: 40px 28px; }
+            .login-header h2 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- GridScan Background -->
+    <div id="gridscan-bg" class="gridscan"></div>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <span class="delivery-badge">Partner Access</span>
+                <div class="delivery-icon-wrapper">
+                    <div class="speed-line"></div>
+                    <div class="speed-line"></div>
+                    <div class="speed-line"></div>
+                    <div class="delivery-icon">
+                        <span class="material-icons">delivery_dining</span>
+                    </div>
+                </div>
+                <h2>Delivery Partner</h2>
+                <p>Login to start delivering orders</p>
+            </div>
+
+            <form id="delivery-login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required autocomplete="username">
+                    <label for="username">Partner Username</label>
+                    <span class="material-icons input-icon">person_pin</span>
+                </div>
+
+                <div class="partner-info" style="margin: 20px 0; padding: 12px; background: rgba(46, 204, 113, 0.1); border-radius: 8px; border: 1px solid rgba(46, 204, 113, 0.3);">
+                    <span class="material-icons" style="color: #2ecc71; vertical-align: middle; font-size: 18px;">info</span>
+                    <span style="font-size: 0.85rem; color: rgba(255,255,255,0.9);">Enter your username only - rider1, rider2, or rider3</span>
+                </div>
+
+                <button type="submit" class="btn-delivery">Start Delivery Session</button>
+            </form>
+
+            <p id="message"></p>
+
+            <div class="partner-info">
+                <span class="material-icons">info</span>
+                <p>Track orders & earn rewards as you deliver!</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GridScan } from './GridScan.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('gridscan-bg');
+            if (container) {
+                new GridScan(container, {
+                    sensitivity: 0.65,
+                    lineThickness: 1.2,
+                    linesColor: '#2ecc71',
+                    scanColor: '#2ecc71',
+                    scanOpacity: 0.5,
+                    gridScale: 0.12,
+                    lineStyle: 'solid',
+                    lineJitter: 0.15,
+                    scanDirection: 'pingpong',
+                    noiseIntensity: 0.015,
+                    scanGlow: 0.6,
+                    scanSoftness: 2.5,
+                    scanPhaseTaper: 0.85,
+                    scanDuration: 2.5,
+                    scanDelay: 1.5,
+                    snapBackDelay: 300
+                });
+            }
+        });
+    </script>
+
+    <script src="ClickSpark.js" defer></script>
+    <script src="delivery_login.js" defer></script>
+    <!-- 🌙 Dark Mode Toggle Button -->
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+
+    <script src="theme.js"></script>
+</body>
+</html>

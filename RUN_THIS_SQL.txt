@@ -1,0 +1,53 @@
+========================================
+  HOW TO SET DIFFERENT PREPARATION TIMES
+========================================
+
+OPTION 1: Using MySQL Workbench (RECOMMENDED)
+----------------------------------------------
+1. Open MySQL Workbench
+2. Connect to your database
+3. Click "File" → "Open SQL Script"
+4. Select: set_preparation_times.sql
+5. Click the ⚡ Lightning icon to execute
+6. Done! Each dish now has its own time
+
+OPTION 2: Using Command Prompt
+-------------------------------
+1. Open Command Prompt (cmd)
+2. Navigate to this folder:
+   cd "C:\backup\Process to work"
+
+3. Run this command (enter password when asked):
+   "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p flavorverse < set_preparation_times.sql
+
+4. Done!
+
+========================================
+  WHAT THIS DOES
+========================================
+
+The SQL script sets DIFFERENT times for each dish type:
+
+• Cola, Pepsi, Water → 5 mins  (Quick drinks)
+• Ice Cream, Cake → 8 mins     (Desserts)
+• French Fries, Samosa → 12 mins (Snacks)
+• Fried Rice, Noodles → 18 mins (Rice/noodles)
+• Paneer Curry, Dal → 22 mins  (Curries)
+• Chicken Biryani → 30 mins    (Biryani)
+• Tandoori Chicken → 35 mins   (Tandoori)
+
+========================================
+  TEST IT
+========================================
+
+1. Clear browser cache: Ctrl+Shift+R
+2. Search for "veg" 
+3. You'll see different times:
+   - Veg Burger: ⏱️ 12 mins
+   - Veg Biryani: ⏱️ 30 mins
+   - Paneer Tikka: ⏱️ 35 mins
+
+Each dish shows its REAL preparation time!
+Users can prioritize based on how hungry they are! 🍔⏱️
+
+========================================

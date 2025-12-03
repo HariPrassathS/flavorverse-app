@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Control Test - StarkBites</title>
+    <link rel="stylesheet" href="voice_styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .test-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .test-item {
+            background: white;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+        
+        .test-item strong {
+            color: #667eea;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status.ready {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-test {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .btn-test:hover {
+            transform: translateY(-2px);
+        }
+        
+        #console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+        
+        .log-success { color: #00ff00; }
+        .log-error { color: #ff4444; }
+        .log-info { color: #4db8ff; }
+        .log-warning { color: #ffaa00; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎤 Voice Control Test Console</h1>
+        <p class="subtitle">Testing StarkBites Voice Navigation System</p>
+        
+        <div class="test-section">
+            <h3>🔧 System Status</h3>
+            <div id="status-container"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 Test Commands</h3>
+            <div class="test-item"><strong>Activation:</strong> "voice command"</div>
+            <div class="test-item"><strong>Navigation:</strong> "go home" | "open cart" | "my orders"</div>
+            <div class="test-item"><strong>Restaurants:</strong> "list restaurants" | "open [name]"</div>
+            <div class="test-item"><strong>Search:</strong> "search biryani" | "find chicken"</div>
+            <div class="test-item"><strong>Deactivate:</strong> "voice off"</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🧪 Quick Tests</h3>
+            <button class="btn-test" onclick="testActivation()">Test Activation</button>
+            <button class="btn-test" onclick="testNavigation()">Test Navigation</button>
+            <button class="btn-test" onclick="testRestaurants()">Test Restaurants</button>
+            <button class="btn-test" onclick="clearConsole()">Clear Console</button>
+        </div>
+        
+        <div id="console-output">
+            <div class="log-entry log-info">[INFO] Voice Control Test Console Ready</div>
+            <div class="log-entry log-info">[INFO] Waiting for VoiceController initialization...</div>
+        </div>
+    </div>
+    
+    <script src="VoiceController.js"></script>
+    <script>
+        // Override console methods to display in our console
+        const consoleOutput = document.getElementById('console-output');
+        const originalConsoleLog = console.log;
+        const originalConsoleError = console.error;
+        
+        function addLogEntry(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            consoleOutput.appendChild(entry);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, args);
+            addLogEntry(args.join(' '), 'info');
+        };
+        
+        console.error = function(...args) {
+            originalConsoleError.apply(console, args);
+            addLogEntry(args.join(' '), 'error');
+        };
+        
+        // Check system status
+        function checkSystemStatus() {
+            const statusContainer = document.getElementById('status-container');
+            statusContainer.innerHTML = '';
+            
+            // Check browser support
+            const hasSpeechRecognition = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+            const hasSpeechSynthesis = 'speechSynthesis' in window;
+            const hasVoiceController = typeof window.voiceController !== 'undefined';
+            
+            addStatusItem('Web Speech Recognition', hasSpeechRecognition);
+            addStatusItem('Speech Synthesis', hasSpeechSynthesis);
+            addStatusItem('VoiceController Loaded', hasVoiceController);
+            
+            if (hasVoiceController) {
+                addStatusItem('Listening Active', window.voiceController.isListening);
+                addStatusItem('Voice Control Active', window.voiceController.isActive);
+            }
+        }
+        
+        function addStatusItem(label, status) {
+            const statusContainer = document.getElementById('status-container');
+            const item = document.createElement('div');
+            item.className = 'test-item';
+            
+            const statusClass = status ? 'ready' : 'error';
+            const statusText = status ? '✓ Ready' : '✗ Not Available';
+            
+            item.innerHTML = `<strong>${label}:</strong> <span class="status ${statusClass}">${statusText}</span>`;
+            statusContainer.appendChild(item);
+        }
+        
+        function testActivation() {
+            addLogEntry('Testing voice activation...', 'info');
+            if (window.voiceController) {
+                window.voiceController.processVoiceCommand('voice command');
+                addLogEntry('Activation command sent', 'success');
+            } else {
+                addLogEntry('VoiceController not found!', 'error');
+            }
+        }
+        
+        function testNavigation() {
+            addLogEntry('Testing navigation commands...', 'info');
+            if (window.voiceController && window.voiceController.isActive) {
+                window.voiceController.processVoiceCommand('list restaurants');
+                addLogEntry('Navigation command sent', 'success');
+            } else {
+                addLogEntry('Please activate voice control first by saying "voice command"', 'warning');
+            }
+        }
+        
+        function testRestaurants() {
+            addLogEntry('Testing restaurant commands...', 'info');
+            if (window.voiceController && window.voiceController.isActive) {
+                window.voiceController.listRestaurants();
+                addLogEntry('Restaurant list command executed', 'success');
+            } else {
+                addLogEntry('Please activate voice control first by saying "voice command"', 'warning');
+            }
+        }
+        
+        function clearConsole() {
+            consoleOutput.innerHTML = '<div class="log-entry log-info">[INFO] Console cleared</div>';
+        }
+        
+        // Check status every 2 seconds
+        setInterval(checkSystemStatus, 2000);
+        
+        // Initial check
+        setTimeout(() => {
+            checkSystemStatus();
+            addLogEntry('System status check complete', 'success');
+            
+            if (window.voiceController) {
+                addLogEntry('VoiceController initialized successfully!', 'success');
+                addLogEntry('Say "voice command" to activate voice control', 'info');
+            } else {
+                addLogEntry('VoiceController not initialized. Check browser console for errors.', 'error');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

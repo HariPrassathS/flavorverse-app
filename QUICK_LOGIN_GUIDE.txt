@@ -1,0 +1,68 @@
+╔════════════════════════════════════════════════════════════════╗
+║               🍕 FLAVORVERSE LOGIN CREDENTIALS 🍕              ║
+╚════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────┐
+│  🔐 DEFAULT PASSWORD (for all users): password123             │
+└────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════╗
+║  👨‍💼 SUPER ADMIN                                                  ║
+╠════════════════════════════════════════════════════════════════╣
+║  URL      : http://localhost:8080/admin_login.html            ║
+║  Username : superadmin                                         ║
+║  Password : password123                                        ║
+║  Profile  : http://localhost:8080/admin_profile.html          ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║  🛵 DELIVERY PARTNER                                            ║
+╠════════════════════════════════════════════════════════════════╣
+║  URL      : http://localhost:8080/delivery_login.html         ║
+║  Username : raja_delivery                                      ║
+║  Password : password123                                        ║
+║  Profile  : http://localhost:8080/delivery_profile.html       ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║  👤 CUSTOMER                                                    ║
+╠════════════════════════════════════════════════════════════════╣
+║  URL      : http://localhost:8080/login.html                  ║
+║  Username : (your customer username)                           ║
+║  Password : password123                                        ║
+║  Profile  : http://localhost:8080/profile.html                ║
+╚════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────┐
+│  📋 SETUP STEPS:                                               │
+│                                                                │
+│  1. Run SQL: mysql -u root -p flavorverse_db                  │
+│              source update_passwords.sql;                     │
+│                                                                │
+│  2. Server already running on port 8080 ✅                     │
+│                                                                │
+│  3. Login with username + password123                         │
+│                                                                │
+│  4. Go to "My Profile" → Change Password                      │
+│                                                                │
+│  5. Current: password123                                      │
+│     New: (your password, min 6 chars)                         │
+│                                                                │
+│  6. Save and logout                                           │
+│                                                                │
+│  7. Login with new password ✅                                 │
+└────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────┐
+│  🔒 SECURITY FEATURES:                                         │
+│  ✅ BCrypt password encryption                                 │
+│  ✅ Password validation on login                               │
+│  ✅ Secure password change with verification                   │
+│  ✅ Minimum 6 character requirement                            │
+└────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════╗
+║  Server Status: ✅ RUNNING                                     ║
+║  Port: 8080                                                    ║
+║  Base URL: http://localhost:8080                              ║
+╚════════════════════════════════════════════════════════════════╝
